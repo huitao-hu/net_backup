@@ -186,10 +186,16 @@ set XLSX=D:\backup\resource.xlsx                   :: 改成你的表格路径
 
 ### 配置计划任务（命令行，管理员）
 
-```cmd
-schtasks /create /tn "网络设备配置备份" /tr "D:\backup\run_backup.bat" /sc daily /st 01:00
+```CMD 添加计划任务（管理员 CMD，一条命令，每天 23:00）：
+    schtasks /create /tn "网络配置每日备份" /tr "D:\backup\run_backup.bat" /sc daily /st 23:00 /ru SYSTEM /rl HIGHEST /f
+  参数说明：
+    /tn  任务名
+    /tr  要运行的程序或脚本（bat 路径）
+    /sc daily /st 23:00   每天 23:00 触发
+    /ru SYSTEM            以 SYSTEM 账户运行，不依赖是否登录
+    /rl HIGHEST           最高权限，保证能写 D:\backup
+    /f                    同名任务已存在时直接覆盖
 ```
-
 > **建议**：把任务设为「不管用户是否登录都要运行」，并在「条件」里取消勾选「只有在计算机使用交流电源时才启动」（笔记本场景）。
 
 ---
